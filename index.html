@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>FARK HEDİYELİK EŞYA KUR GÖSTERGESİ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1578922746465-3a80a228f223?auto=format&fit=crop&w=1920&q=80');
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-family:Arial;
+}
+
+.live{
+    position:absolute;
+    top:20px;
+    left:20px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-weight:bold;
+}
+
+.dot{
+    width:14px;height:14px;
+    background:red;
+    border-radius:50%;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(.8);opacity:.4;}
+    50%{transform:scale(1.6);opacity:1;}
+    100%{transform:scale(.8);opacity:.4;}
+}
+
+h1{font-size:60px;margin-bottom:10px;}
+h2{font-size:30px;margin-bottom:40px;}
+
+table{
+    width:60%;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th,td{
+    text-align:center;
+    padding:25px;
+    font-size:40px;
+}
+
+th{background:rgba(255,255,255,0.2);}
+
+</style>
+</head>
+
+<body>
+
+<div class="live">
+    <div class="dot"></div>
+    LIVE
+</div>
+
+<h1>FARK HEDİYELİK EŞYA</h1>
+<h2>KUR GÖSTERGESİ</h2>
+
+<table>
+<thead>
+<tr>
+<th>Para</th>
+<th>Kur</th>
+</tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+
+<script>
+async function load(){
+    try{
+        let r = await fetch("https://kur-api-proxy.vercel.app/api");
+        let d = await r.json();
+
+        let html = `
+        <tr><td>USD</td><td>${d.usd}</td></tr>
+        <tr><td>EUR</td><td>${d.eur}</td></tr>
+        <tr><td>GBP</td><td>${d.gbp}</td></tr>
+        `;
+
+        document.getElementById("data").innerHTML = html;
+    }catch(e){
+        console.log(e);
+    }
+}
+
+load();
+setInterval(load,60000);
+</script>
+
+</body>
+</html>
